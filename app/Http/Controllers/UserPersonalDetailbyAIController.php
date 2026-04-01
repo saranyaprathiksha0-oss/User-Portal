@@ -70,6 +70,15 @@ class UserPersonalDetailbyAIController extends Controller
             return $e->getMessage();
         }
     }
+     public function ailistcommitcheck(Request $request) {
+        try {
+            $item = UserPersonalDetail::simplePaginate(2);
+            return view('user_personal_details_list', ['item' => $item]);
+
+        } catch (Exception | Throwable | QueryException $e) {
+            return $e->getMessage();
+        }
+    }
 
     public function Ajaxlist(Request $request) {
         try {
